@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mata Fantasmas - Menu</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="menu">
+<h1>Caça Fantasmas</h1>
+
+
+<div class="profile-box">
+<label>Nome:</label>
+<input id="playerName" placeholder="Seu nome" />
+<button id="saveProfile">Salvar</button>
+<div id="profileInfo"></div>
+</div>
+
+
+<div class="menu-buttons">
+<button onclick="location.href='app.html'">Iniciar</button>
+<button id="openShop">Loja</button>
+<button id="openRanking">Ranking</button>
+</div>
+
+
+<div id="coinsDisplay" class="coins">Coins: <span id="coinsCount">0</span></div>
+
+
+<div id="rankingModal" class="modal hidden">
+<div class="modal-content">
+<h3>Ranking</h3>
+<ol id="rankingList"></ol>
+<button onclick="closeModal('rankingModal')">Fechar</button>
+</div>
+</div>
+
+
+<div id="shopModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>🛍 Loja de Itens</h3>
+      <div id="shopItems"></div>
+      <button onclick="closeModal('shopModal')">Fechar Loja</button>
+    </div>
+  </div>
+  
+  
+  <script src="/jogo.js"></script>
+  <script>
+    initStorage();
+    renderProfileInMenu();
+    renderCoins();
+  
+    document.getElementById('openShop').onclick = function(){
+      openModal('shopModal');
+      renderShop();
+    };
+  
+    document.getElementById('openRanking').onclick = function(){
+      openModal('rankingModal');
+      renderRanking();
+    };
+  
+    document.getElementById('saveProfile').onclick = function(){
+      const name = document.getElementById('playerName').value.trim();
+      saveProfile({name: name || 'Anon'});
+      renderProfileInMenu();
+      renderCoins();
+      alert('Perfil salvo!');
+    };
+  </script>
+  
+
+</html>

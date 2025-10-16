@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mata Fantasmas - Jogo</title>
+<link rel="stylesheet" href="/style.css" />
+<script src="/jogo.js"></script>
+</head>
+<body onresize="ajustaTamanhoPalcoJogo();">
+<div class="painel">
+<div class="top-row">
+<div class="perfil-mini">Jogador: <span id="hudPlayer">-</span></div>
+<div class="coins-mini">Coins: <span id="hudCoins">0</span></div>
+<div class="poderes-mini">Poderes: <span id="hudPower">Nenhum</span></div>
+</div>
+
+
+<div class="vidas">
+<img id="v1" src="coracao_cheio.png">
+<img id="v2" src="coracao_cheio.png">
+<img id="v3" src="coracao_cheio.png">
+</div>
+<div class="cronometro">Tempo restante: <span id="cronometro"></span></div>
+<div class="controls">
+<button onclick="openModal('shopModal')">Loja</button>
+<button onclick="endEarly()">Sair</button>
+</div>
+</div>
+
+
+<div id="gameArea" class="game-area"></div>
+
+
+<div id="shopModal" class="modal hidden">
+<div class="modal-content">
+<h3>Loja</h3>
+<div id="shopItemsGame"></div>
+<button onclick="closeModal('shopModal')">Fechar</button>
+</div>
+</div>
+
+
+<div id="hudFeedback" class="hud-feedback"></div>
+
+
+<script>
+// game boot
+initStorage();
+startGame();
+</script>
+</body>
+</html>
